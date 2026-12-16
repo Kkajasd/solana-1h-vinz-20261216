@@ -32,7 +32,10 @@ const SYMBOL_CAP = 0.24;
 const TRAIL_STOP = 0.025;
 const HARD_STOP = 0.05;
 const REGIME_FLOOR = -0.002;
-const MAX_SLIPPAGE_BPS = 300;
+// Pool depths are millions of USDC against ~2.4k orders, so impact is a
+// rounding error; 250 bps of headroom covers an hourly gap without ever
+// paying a disorderly price for a fill.
+const MAX_SLIPPAGE_BPS = 250;
 
 interface Track {
   closes: number[];
